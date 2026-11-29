@@ -60,13 +60,12 @@ class SetUpExperiment(Step):
         forcing_basepath = section.get('forcing_basepath')
         init_cond_path = section.get('init_cond_path')
         init_cond_fname = os.path.split(init_cond_path)[-1]
-        # Extract mesh name from init cond filename
-        # (e.g., AIS_2to20km_r03_20260922)
-        # Typical format: AIS_<resolution>_<version>_<date>_<something>.nc
-        # Strip .nc extension first, then take first 4 underscore-separated
-        # parts
+        # Extract mesh family from init cond filename
+        # (e.g., AIS_2to20km_r03 from AIS_2to20km_r03_20260922_x.nc).
+        # The date is omitted because forcing files may have been built
+        # on a different build of the same mesh.
         base = init_cond_fname.replace('.nc', '')
-        mesh_name = '_'.join(base.split('_')[:4])
+        mesh_name = '_'.join(base.split('_')[:3])
         print(f"    Extracted mesh name: {mesh_name} from init cond: "
               f"{init_cond_fname}")
         melt_params_path = section.get('melt_params_path')
