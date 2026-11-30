@@ -14,6 +14,10 @@ from compass.load_script import symlink_load_script
 from compass.model import make_graph_file, partition, run_model
 from compass.step import Step
 
+FASTISO_RESTART_FILES = (
+    'fastisostasy_restart.2015-01-01_00.00.00.nc',
+    'fastisostasy_bsl_restart.2015-01-01_00.00.00.nc')
+
 
 class SetUpExperiment(Step):
     """
@@ -388,6 +392,10 @@ class SetUpExperiment(Step):
             hist_exp = f"historical_{model}"
             os.symlink(f"../{hist_exp}/rst.2015-01-01.nc",
                        os.path.join(self.work_dir, 'rst.2015-01-01.nc'))
+            if fastisostasy:
+                for fname in FASTISO_RESTART_FILES:
+                    os.symlink(f"../{hist_exp}/{fname}",
+                               os.path.join(self.work_dir, fname))
             with open(os.path.join(self.work_dir, "restart_timestamp"),
                       "w") as text_file:
                 text_file.write("2015-01-01_00:00:00")
