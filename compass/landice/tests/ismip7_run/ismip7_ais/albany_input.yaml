@@ -45,7 +45,7 @@ ANONYMOUS:
           Tolerance: 1.0e-05
         Test 1:
           Test Type: MaxIters
-          Maximum Iterations: 50
+          Maximum Iterations: 70
       Printing:
         Output Precision: 3
         Output Processor: 0
