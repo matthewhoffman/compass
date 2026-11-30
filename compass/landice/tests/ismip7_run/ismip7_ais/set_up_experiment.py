@@ -94,6 +94,7 @@ class SetUpExperiment(Step):
 
         # Define calving method
         use_vM_calving = (calving_method == 'von_mises')
+        use_eigencalving = (calving_method == 'eigencalving')
 
         # --- Determine forcing file paths ---
         if scenario == 'ocx':
@@ -296,6 +297,20 @@ class SetUpExperiment(Step):
                 resource_location, 'streams.vM_params',
                 out_name='streams.landice',
                 template_replacements=vM_stream_replacements)
+
+        if use_eigencalving:
+            ec_path = section.get('eigencalving_parameter_path')
+            options = {
+                'config_calving': "'eigencalving'",
+                'config_restore_calving_front': ".false.",
+                'config_calving_eigencalving_parameter_source': "'data'"}
+            self.add_namelist_options(options=options,
+                                      out_name='namelist.landice')
+            ec_stream_replacements = {'input_file_EC_params': ec_path}
+            self.add_streams_file(
+                resource_location, 'streams.eigencalving_params',
+                out_name='streams.landice',
+                template_replacements=ec_stream_replacements)
 
         # Sea-level model options
         if sea_level_model:

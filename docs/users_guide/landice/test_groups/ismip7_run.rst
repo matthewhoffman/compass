@@ -180,9 +180,11 @@ All config options should be reviewed and altered as needed.
    # OCX forcing path
    ocx_forcing_path = NotAvailable
 
-   # Calving: restore or von_mises
+   # Calving: restore, von_mises or eigencalving
    calving_method = restore
    von_mises_parameter_path = NotAvailable
+   # eigencalvingParameter file (data source), if eigencalving
+   eigencalving_parameter_path = NotAvailable
 
    # Whether to apply the ISMIP7 Path C ice shelf collapse mask as
    # hydrofracture-gated mask calving (not used for historical, ctrl, or

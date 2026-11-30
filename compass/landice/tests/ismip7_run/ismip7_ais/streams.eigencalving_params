@@ -1,0 +1,11 @@
+<streams>
+
+<stream name="eigencalving_params"
+        type="input"
+        filename_template="{{ input_file_EC_params }}"
+        input_interval="initial_only"
+        runtime_format="single_file">
+        <var name="eigencalvingParameter"/>
+</stream>
+
+</streams>
