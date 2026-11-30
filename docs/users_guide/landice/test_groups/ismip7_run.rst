@@ -99,6 +99,9 @@ Unlike ISMIP6, ISMIP7 requires a **separate historical simulation per ESM**.
 Projection experiments automatically symlink their restart file from the
 corresponding ESM's historical run (e.g.,
 ``ssp585_CESM2-WACCM`` → ``../historical_CESM2-WACCM/rst.2015-01-01.nc``).
+The ``historical``, ``ctrl`` and ``ocx`` experiments
+have no calving mask forcing, so their ``streams.landice`` omits the calving
+mask stream.
 
 .. _landice_ismip7_run_usage:
 
