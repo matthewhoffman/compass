@@ -11,6 +11,8 @@
     config_fem_flat_cliff_mixed_ramp = .false.
     config_fem_flat_cliff_freeboard_ramp_start = 50.0
     config_fem_flat_cliff_freeboard_ramp_end = 100.0
+    config_fem_land_downhill_slope_max = 0.1
+    config_fem_prune_unanchored_ice = .true.
 
     config_thickness_advection = 'fct'
     config_tracer_advection = 'fct'
