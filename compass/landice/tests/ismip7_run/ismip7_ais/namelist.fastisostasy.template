@@ -11,7 +11,7 @@
     correct_compression = .true.    ! Account for compression effects
     correct_distortion = .false.    ! Account for distortion
     method          = 3             ! 3: LV-ELVA
-    dt_diagnostics  = 10.           ! [yr] Diagnostics timestep
+    dt_diagnostics  = 1.            ! [yr] Diagnostics timestep NOTE: Set by MALI.  This value is ignored.
     pad             = 512.          ! [km] Padding to the isostasy domain
 
     ! ========================================================================
@@ -80,7 +80,7 @@
     dt_min = 1e-10                  ! [yr] Minimum timestep
     dt_max = 10.0                   ! [yr] Maximum timestep
     rtol = 1e-4                     ! Relative tolerance
-    atol = 1e-2                     ! Absolute tolerance
+    atol = 1e-4                     ! Absolute tolerance
     q = 1.0                         ! Timestep adaptation exponent
 /
 
